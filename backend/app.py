@@ -23,7 +23,6 @@ from werkzeug.utils import secure_filename
 # this is the time for update this functionality
 # and will try to add more features in future
 
-# This is a time tracking backend service that provides both web and API interfaces for managing users, organizations, projects, tasks, time sessions, and heartbeats. It uses Flask for the web framework, SQLAlchemy for ORM, and JWT for authentication.
 
 # ---------------- App config ----------------
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
