@@ -20,9 +20,6 @@ from sqlalchemy import (
 from sqlalchemy.orm import sessionmaker, declarative_base, relationship, scoped_session
 from werkzeug.utils import secure_filename
 
-# this is the time for update this functionality
-# and will try to add more features in future
-
 
 # ---------------- App config ----------------
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -145,6 +142,9 @@ class Invitation(Base):
     created_at = Column(DateTime, default=now_utc)
 
 Base.metadata.create_all(engine)
+
+
+# this is the main entrypoint for the app; it will be run by gunicorn or uvicorn in production
 
 # --------- ensure schema for old DB ---------
 def ensure_schema() -> None:
