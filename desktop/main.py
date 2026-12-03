@@ -142,6 +142,9 @@ class TrackerState:
 
 state = TrackerState()
 
+
+# this is the desktop tracker, and use for self-hosted tracking
+
 # ---------------- API helpers ----------------
 def api_headers() -> dict[str, str]:
     """Return the Authorization header dict for the current session, or empty if logged out."""
@@ -149,7 +152,8 @@ def api_headers() -> dict[str, str]:
 
 def api_post(path: str, json: dict | None = None, files: dict | None = None, data: dict | None = None) -> dict:
     """POST to the backend API and return the parsed JSON response, raising on HTTP errors."""
-    r = requests.post(f"{API_BASE}{path}", json=json, files=files, data=data,
+    r = requests.post(f"{API_BASE}{path}", json=json, 
+                      files=files, data=data,
                       headers=api_headers(), timeout=20)
     r.raise_for_status()
     return r.json()

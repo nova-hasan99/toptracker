@@ -143,8 +143,7 @@ class Invitation(Base):
 
 Base.metadata.create_all(engine)
 
-
-# this is the main entrypoint for the app; it will be run by gunicorn or uvicorn in production
+# ----------------- ensure uploads folder -----------------
 
 # --------- ensure schema for old DB ---------
 def ensure_schema() -> None:
