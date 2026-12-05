@@ -20,6 +20,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import sessionmaker, declarative_base, relationship, scoped_session
 from werkzeug.utils import secure_filename
 
+# app copy for the backend
 
 # ---------------- App config ----------------
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -97,6 +98,9 @@ class Assignment(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
     __table_args__ = (UniqueConstraint("org_id", "user_id", "project_id", name="uq_assignment"),)
+
+# last check on two daytime fields: started_at, ended_at
+    # __table_args__ = (Check("ended_at >= started_at", name="check_time_session"),)
 
 class Task(Base):
     """A unit of work within a project, created by a user, that time is tracked against."""
