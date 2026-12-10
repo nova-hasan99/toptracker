@@ -18,8 +18,6 @@ API_BASE = "http://127.0.0.1:8000"  # change if needed
 SOUNDS_DIR = Path(__file__).parent / "sounds"
 
 
-# we shuild use the same format as the backend for consistency
-# and for easy parsing if needed
 
 def format_duration(seconds: int) -> str:
     """Format a duration in whole seconds as HH:MM:SS for display."""
@@ -118,7 +116,11 @@ class TrackerState:
     counters, and screenshot bookkeeping. A single module-level
     instance (`state`) is shared across the UI and background threads.
     """
-
+ 
+ # we shuild use the same format as the backend for consistency
+# and for easy parsing if needed
+# this is the main state of the tracker, and use for self-hosted tracking
+ 
     token: str | None = None
     user: dict | None = None
 
@@ -236,6 +238,8 @@ class Bridge(QtCore.QObject):
     session_stopped = QtCore.pyqtSignal()
 
 bridge = Bridge()
+
+# now we can use the bridge to communicate between the heartbeat worker thread and the UI thread, emitting signals when a screenshot is ready for preview, when it should be uploaded, or when the user rejects it. The session_started and session_stopped signals can be used to update the UI when a tracking session begins or ends.
 
 # ---------------- Small Preview Popup ----------------
 class PreviewPopup(QtWidgets.QWidget):
