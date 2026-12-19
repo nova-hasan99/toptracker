@@ -53,6 +53,10 @@ def is_valid_duration(seconds: float) -> bool:
     """Return True if the given duration in seconds is a finite, non-negative number."""
     return isinstance(seconds, (int, float)) and seconds >= 0
 
+def generate_token(length: int = 24) -> str:
+    """Return a new URL-safe random token of the given byte length."""
+    return secrets.token_urlsafe(length)
+
 # ---------------- Models ----------------
 class Organization(Base):
     """Represents a workspace organization that owns projects and members."""
