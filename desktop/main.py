@@ -76,6 +76,11 @@ def seconds_to_months(seconds: int) -> float:
     return round(max(0, int(seconds)) / 2592000, 2)
 
 
+def seconds_to_years(seconds: int) -> float:
+    """Convert a duration in whole seconds to years (365-day), rounded to 2 decimals."""
+    return round(max(0, int(seconds)) / 31536000, 2)
+
+
 # ---------------- Sound Manager ----------------
 class SoundManager(QtCore.QObject):
     """Manages cached QSoundEffect instances for UI event sounds."""
