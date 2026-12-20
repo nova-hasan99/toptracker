@@ -775,3 +775,8 @@ def weeks_to_minutes(weeks: float) -> float:
     through seconds.
     """
     return round(max(0.0, float(weeks)) * 10080, 2)
+
+
+def seconds_to_percent_of_day(seconds: int) -> float:
+    """Convert a duration in whole seconds to the percentage of a 24-hour day it represents."""
+    return round((max(0, int(seconds)) / 86400) * 100, 2)
