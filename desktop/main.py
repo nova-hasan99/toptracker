@@ -790,3 +790,12 @@ def weeks_to_minutes(weeks: float) -> float:
 def seconds_to_percent_of_day(seconds: int) -> float:
     """Convert a duration in whole seconds to the percentage of a 24-hour day it represents."""
     return round((max(0, int(seconds)) / 86400) * 100, 2)
+
+
+def minutes_to_weeks(minutes: float) -> float:
+    """Convert a (possibly fractional) duration in minutes to fractional weeks.
+
+    Companion to weeks_to_minutes()/seconds_to_weeks(); completes the
+    minutes<->weeks conversion pair used by the duration-formatting helpers.
+    """
+    return round(max(0.0, float(minutes)) / 10080, 2)
