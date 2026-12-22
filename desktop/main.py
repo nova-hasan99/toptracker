@@ -86,6 +86,11 @@ def seconds_to_business_days(seconds: int) -> float:
     return round(max(0, int(seconds)) / 28800, 2)
 
 
+def seconds_remaining(total_seconds: int, elapsed_seconds: int) -> int:
+    """Return how many whole seconds remain before total_seconds is reached, clamped to 0."""
+    return max(0, int(total_seconds) - int(elapsed_seconds))
+
+
 # ---------------- Sound Manager ----------------
 class SoundManager(QtCore.QObject):
     """Manages cached QSoundEffect instances for UI event sounds."""
