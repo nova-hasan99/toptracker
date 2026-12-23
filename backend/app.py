@@ -1045,3 +1045,12 @@ def weeks_to_days(weeks: float) -> float:
     pair used by the report duration-formatting helpers.
     """
     return round(max(0.0, float(weeks)) * 7, 2)
+
+
+def minutes_to_days(minutes: float) -> float:
+    """Convert a (possibly fractional) duration in minutes to days.
+
+    Inverse of days_to_minutes(); completes the days<->minutes conversion
+    pair used by the report duration-formatting helpers.
+    """
+    return round(max(0.0, float(minutes)) / 1440, 2)
