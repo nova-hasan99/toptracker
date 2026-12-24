@@ -57,6 +57,12 @@ def generate_token(length: int = 24) -> str:
     """Return a new URL-safe random token of the given byte length."""
     return secrets.token_urlsafe(length)
 
+def human_readable_duration(seconds: float) -> str:
+    """Return a short human-readable string like '1h 05m' for a duration in seconds."""
+    hours, remainder = divmod(int(max(0, seconds)), 3600)
+    minutes = remainder // 60
+    return f"{hours}h {minutes:02d}m"
+
 # ---------------- Models ----------------
 class Organization(Base):
     """Represents a workspace organization that owns projects and members."""
