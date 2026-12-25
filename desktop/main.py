@@ -822,3 +822,11 @@ def hours_to_weeks(hours: float) -> float:
     hours<->weeks conversion pair used by the duration-formatting helpers.
     """
     return round(max(0.0, float(hours)) / 168, 2)
+
+def weeks_to_hours(weeks: float) -> float:
+    """Convert a (possibly fractional) duration in weeks to fractional hours.
+
+    Companion to hours_to_weeks()/weeks_to_days(); completes the
+    weeks<->hours conversion pair used by the duration-formatting helpers.
+    """
+    return round(max(0.0, float(weeks)) * 168, 2)
