@@ -63,6 +63,10 @@ def human_readable_duration(seconds: float) -> str:
     minutes = remainder // 60
     return f"{hours}h {minutes:02d}m"
 
+def is_valid_email(value: str) -> bool:
+    """Return True if value looks like a plausible email address (cheap sanity check)."""
+    return isinstance(value, str) and "@" in value and "." in value.split("@")[-1]
+
 # ---------------- Models ----------------
 class Organization(Base):
     """Represents a workspace organization that owns projects and members."""
