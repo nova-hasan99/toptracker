@@ -471,6 +471,11 @@ def is_valid_hex_color(value: str) -> bool:
         return False
     return all(c in "0123456789abcdefABCDEF" for c in value[1:])
 
+def slugify_simple(value: str) -> str:
+    """Lowercase value and replace runs of non-alphanumeric characters with '-'."""
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", value.strip().lower()).strip("-")
+
 # -------- Activity builders --------
 def build_activities(db, org_id, user_id, start, end, allow_projects: set, limit=1000):
     """
