@@ -97,6 +97,11 @@ def format_percent(value: float, decimals: int = 0) -> str:
     return f"{clamped:.{decimals}f}%"
 
 
+def is_overtime(elapsed_seconds: int, total_seconds: int) -> bool:
+    """Return True once elapsed_seconds has gone past total_seconds."""
+    return max(0, int(elapsed_seconds)) > max(0, int(total_seconds))
+
+
 # ---------------- Sound Manager ----------------
 class SoundManager(QtCore.QObject):
     """Manages cached QSoundEffect instances for UI event sounds."""
