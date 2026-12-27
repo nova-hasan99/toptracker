@@ -91,6 +91,12 @@ def seconds_remaining(total_seconds: int, elapsed_seconds: int) -> int:
     return max(0, int(total_seconds) - int(elapsed_seconds))
 
 
+def format_percent(value: float, decimals: int = 0) -> str:
+    """Format a 0-100 percentage value as a display string, e.g. '42%' or '42.5%'."""
+    clamped = min(100.0, max(0.0, value))
+    return f"{clamped:.{decimals}f}%"
+
+
 # ---------------- Sound Manager ----------------
 class SoundManager(QtCore.QObject):
     """Manages cached QSoundEffect instances for UI event sounds."""
