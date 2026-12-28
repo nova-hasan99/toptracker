@@ -476,6 +476,14 @@ def slugify_simple(value: str) -> str:
     import re
     return re.sub(r"[^a-z0-9]+", "-", value.strip().lower()).strip("-")
 
+def normalize_whitespace(value: str) -> str:
+    """Collapse runs of whitespace in value to single spaces and strip ends.
+
+    Useful for cleaning up free-text fields (names, notes) before they're
+    saved or compared, without pulling in a regex for the common case.
+    """
+    return " ".join(value.split())
+
 # -------- Activity builders --------
 def build_activities(db, org_id, user_id, start, end, allow_projects: set, limit=1000):
     """
