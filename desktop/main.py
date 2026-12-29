@@ -849,3 +849,12 @@ def days_to_minutes(days: float) -> float:
     days<->minutes conversion pair used by the duration-formatting helpers.
     """
     return round(max(0.0, float(days)) * 1440, 2)
+
+
+def minutes_to_business_days(minutes: float, hours_per_day: float = 8.0) -> float:
+    """Convert a (possibly fractional) duration in minutes to fractional business days.
+
+    Companion to days_to_minutes()/hours_to_days(); uses an 8-hour workday
+    by default so elapsed tracked time can be expressed in work-day units.
+    """
+    return round(max(0.0, float(minutes)) / (max(0.1, float(hours_per_day)) * 60), 2)
