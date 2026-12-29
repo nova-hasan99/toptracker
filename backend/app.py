@@ -1077,3 +1077,13 @@ def minutes_to_days(minutes: float) -> float:
     pair used by the report duration-formatting helpers.
     """
     return round(max(0.0, float(minutes)) / 1440, 2)
+
+
+def months_to_days(months: float) -> float:
+    """Convert a (possibly fractional) duration in months to days.
+
+    Uses the average Gregorian month length (30.44 days) so report
+    code can estimate a day-count from a month-count without needing
+    exact calendar dates.
+    """
+    return round(max(0.0, float(months)) * 30.44, 2)
