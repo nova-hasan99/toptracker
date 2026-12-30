@@ -1087,3 +1087,12 @@ def months_to_days(months: float) -> float:
     exact calendar dates.
     """
     return round(max(0.0, float(months)) * 30.44, 2)
+
+
+def days_to_months(days: float) -> float:
+    """Convert a (possibly fractional) duration in days to months.
+
+    Inverse of months_to_days(); uses the same average Gregorian
+    month length (30.44 days) so the pair round-trips consistently.
+    """
+    return round(max(0.0, float(days)) / 30.44, 2)
