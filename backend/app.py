@@ -67,6 +67,12 @@ def is_valid_email(value: str) -> bool:
     """Return True if value looks like a plausible email address (cheap sanity check)."""
     return isinstance(value, str) and "@" in value and "." in value.split("@")[-1]
 
+def parse_bool(value, default: bool = False) -> bool:
+    """Parse a loosely-typed value (e.g. a query or form string) as a boolean."""
+    if value is None:
+        return default
+    return str(value).strip().lower() in ("1", "true", "yes", "on")
+
 # ---------------- Models ----------------
 class Organization(Base):
     """Represents a workspace organization that owns projects and members."""
