@@ -73,6 +73,10 @@ def parse_bool(value, default: bool = False) -> bool:
         return default
     return str(value).strip().lower() in ("1", "true", "yes", "on")
 
+def clamp(value: float, lo: float, hi: float) -> float:
+    """Return value restricted to the inclusive range [lo, hi]."""
+    return max(lo, min(hi, value))
+
 # ---------------- Models ----------------
 class Organization(Base):
     """Represents a workspace organization that owns projects and members."""
