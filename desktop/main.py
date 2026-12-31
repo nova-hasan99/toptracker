@@ -858,3 +858,11 @@ def minutes_to_business_days(minutes: float, hours_per_day: float = 8.0) -> floa
     by default so elapsed tracked time can be expressed in work-day units.
     """
     return round(max(0.0, float(minutes)) / (max(0.1, float(hours_per_day)) * 60), 2)
+
+def business_days_to_minutes(days: float, hours_per_day: float = 8.0) -> float:
+    """Convert a (possibly fractional) count of business days to minutes.
+
+    Companion to minutes_to_business_days(); uses an 8-hour workday by
+    default so planned work-day estimates can be expressed as minutes.
+    """
+    return round(max(0.0, float(days)) * max(0.1, float(hours_per_day)) * 60, 2)
