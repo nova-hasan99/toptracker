@@ -1112,3 +1112,13 @@ def days_to_months(days: float) -> float:
     month length (30.44 days) so the pair round-trips consistently.
     """
     return round(max(0.0, float(days)) / 30.44, 2)
+
+
+def months_to_weeks(months: float) -> float:
+    """Convert a (possibly fractional) duration in months to weeks.
+
+    Uses the average Gregorian month length (30.44 days) so report
+    code can estimate a week-count from a month-count without needing
+    exact calendar dates.
+    """
+    return round(max(0.0, float(months)) * 30.44 / 7, 2)
