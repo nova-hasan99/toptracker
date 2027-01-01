@@ -77,6 +77,12 @@ def clamp(value: float, lo: float, hi: float) -> float:
     """Return value restricted to the inclusive range [lo, hi]."""
     return max(lo, min(hi, value))
 
+def truncate_text(value: str, max_len: int = 80) -> str:
+    """Return value shortened to max_len characters, appending '...' if truncated."""
+    if not isinstance(value, str) or len(value) <= max_len:
+        return value
+    return value[: max_len - 3] + "..."
+
 # ---------------- Models ----------------
 class Organization(Base):
     """Represents a workspace organization that owns projects and members."""
