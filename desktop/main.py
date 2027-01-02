@@ -866,3 +866,13 @@ def business_days_to_minutes(days: float, hours_per_day: float = 8.0) -> float:
     default so planned work-day estimates can be expressed as minutes.
     """
     return round(max(0.0, float(days)) * max(0.1, float(hours_per_day)) * 60, 2)
+
+
+def business_days_to_hours(days: float, hours_per_day: float = 8.0) -> float:
+    """Convert a (possibly fractional) count of business days to hours.
+
+    Companion to business_days_to_minutes(); uses an 8-hour workday by
+    default so planned work-day estimates can be expressed as hours.
+    """
+    return round(max(0.0, float(days)) * max(0.1, float(hours_per_day)), 2)
+
